@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Faith Budget Tracker — Deep Teal + Emerald palette */
+    --background: 0.975 0.006 195;
+    --foreground: 0.15 0.025 220;
+
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.025 220;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.025 220;
+
+    --primary: 0.42 0.11 200;
+    --primary-foreground: 0.98 0.005 195;
+
+    --secondary: 0.94 0.02 195;
+    --secondary-foreground: 0.35 0.07 200;
+
+    --muted: 0.94 0.015 195;
+    --muted-foreground: 0.52 0.04 210;
+
+    --accent: 0.88 0.07 160;
+    --accent-foreground: 0.22 0.08 165;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.9 0.015 200;
+    --input: 0.9 0.015 200;
+    --ring: 0.42 0.11 200;
+
+    --chart-1: 0.55 0.18 160;
+    --chart-2: 0.45 0.14 220;
+    --chart-3: 0.62 0.16 280;
+    --chart-4: 0.65 0.18 30;
+    --chart-5: 0.52 0.16 140;
+
+    --sidebar: 0.975 0.006 195;
+    --sidebar-foreground: 0.15 0.025 220;
+    --sidebar-primary: 0.42 0.11 200;
+    --sidebar-primary-foreground: 0.98 0.005 195;
+    --sidebar-accent: 0.94 0.02 195;
+    --sidebar-accent-foreground: 0.35 0.07 200;
+    --sidebar-border: 0.9 0.015 200;
+    --sidebar-ring: 0.42 0.11 200;
+  }
+
+  .dark {
+    --background: 0.12 0.025 220;
+    --foreground: 0.95 0.01 200;
+
+    --card: 0.17 0.03 215;
+    --card-foreground: 0.95 0.01 200;
+
+    --popover: 0.2 0.03 215;
+    --popover-foreground: 0.95 0.01 200;
+
+    --primary: 0.62 0.14 190;
+    --primary-foreground: 0.12 0.025 220;
+
+    --secondary: 0.22 0.04 215;
+    --secondary-foreground: 0.85 0.02 200;
+
+    --muted: 0.22 0.04 215;
+    --muted-foreground: 0.62 0.04 210;
+
+    --accent: 0.55 0.14 160;
+    --accent-foreground: 0.95 0.01 200;
+
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 12%;
+    --ring: 0.62 0.14 190;
+
+    --chart-1: 0.65 0.18 160;
+    --chart-2: 0.55 0.16 220;
+    --chart-3: 0.7 0.18 280;
+    --chart-4: 0.72 0.2 30;
+    --chart-5: 0.62 0.18 140;
+
+    --sidebar: 0.17 0.03 215;
+    --sidebar-foreground: 0.95 0.01 200;
+    --sidebar-primary: 0.62 0.14 190;
+    --sidebar-primary-foreground: 0.12 0.025 220;
+    --sidebar-accent: 0.22 0.04 215;
+    --sidebar-accent-foreground: 0.85 0.02 200;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.62 0.14 190;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Sora", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  /* Gradient mesh background */
+  .mesh-bg {
+    background:
+      radial-gradient(ellipse at 15% 15%, oklch(0.82 0.1 195 / 0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 85%, oklch(0.8 0.12 160 / 0.2) 0%, transparent 55%),
+      oklch(var(--background));
+  }
+
+  .dark .mesh-bg {
+    background:
+      radial-gradient(ellipse at 15% 15%, oklch(0.3 0.07 210 / 0.35) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 85%, oklch(0.28 0.09 170 / 0.3) 0%, transparent 55%),
+      oklch(var(--background));
+  }
+
+  /* Category gradient cards */
+  .stat-income {
+    background: linear-gradient(135deg, oklch(0.42 0.13 205), oklch(0.32 0.15 210));
+    color: white;
+  }
+  .stat-tithe {
+    background: linear-gradient(135deg, oklch(0.52 0.16 160), oklch(0.42 0.18 155));
+    color: white;
+  }
+  .stat-business {
+    background: linear-gradient(135deg, oklch(0.45 0.14 215), oklch(0.35 0.16 220));
+    color: white;
+  }
+  .stat-personal {
+    background: linear-gradient(135deg, oklch(0.52 0.16 270), oklch(0.42 0.18 275));
+    color: white;
+  }
+  .stat-emergency {
+    background: linear-gradient(135deg, oklch(0.6 0.18 42), oklch(0.5 0.2 38));
+    color: white;
+  }
+  .stat-savings {
+    background: linear-gradient(135deg, oklch(0.52 0.16 142), oklch(0.42 0.18 138));
+    color: white;
+  }
+
+  /* Bottom nav spacing */
+  .pb-nav {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Scrollbar thin */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(var(--muted-foreground) / 0.3) transparent;
+  }
+}
